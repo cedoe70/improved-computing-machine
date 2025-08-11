@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X, TrendingUp } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -51,12 +52,12 @@ export default function Navigation() {
             </div>
             
             <div className="hidden md:flex items-center space-x-4">
-              <button className="text-gray-300 hover:text-primary transition-colors">
+              <Link href="/login" className="text-gray-300 hover:text-primary transition-colors">
                 Sign In
-              </button>
-              <button className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+              </Link>
+              <Link href="/register" className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                 Get Started
-              </button>
+              </Link>
             </div>
             
             {/* Mobile menu button */}
@@ -101,12 +102,20 @@ export default function Navigation() {
               About
             </button>
             <div className="flex flex-col items-center space-y-4 mt-8">
-              <button className="text-xl text-gray-300 hover:text-primary transition-colors">
+              <Link 
+                href="/login" 
+                className="text-xl text-gray-300 hover:text-primary transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
                 Sign In
-              </button>
-              <button className="bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-xl">
+              </Link>
+              <Link 
+                href="/register" 
+                className="bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-xl"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
                 Get Started
-              </button>
+              </Link>
             </div>
           </div>
         </div>
