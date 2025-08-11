@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
 interface User {
@@ -23,6 +23,36 @@ export function useAuth() {
   );
   const [user, setUser] = useState<User | null>(null);
   const queryClient = useQueryClient();
+
+  // Fetch current user if we have a session
+  const { data: currentUser } = useQuery({
+    queryKey: ['/api/auth/user'],
+    queryFn: async () => {
+      if (!sessionId) return null;
+      const response = await fetch('/api/auth/user', {
+        headers: {
+          'Authorization': `Bearer ${sessionId}`
+        }
+      });
+      if (!response.ok) {
+        // Session is invalid, clear it
+        setSessionId(null);
+        localStorage.removeItem('crypto_session_id');
+        return null;
+      }
+      const userData = await response.json();
+      return userData;
+    },
+    enabled: !!sessionId && !user,
+    retry: false
+  });
+
+  // Update user state when currentUser changes
+  useEffect(() => {
+    if (currentUser && !user) {
+      setUser(currentUser);
+    }
+  }, [currentUser, user]);
 
   const loginMutation = useMutation({
     mutationFn: async ({ username, password }: { username: string; password: string }) => {
