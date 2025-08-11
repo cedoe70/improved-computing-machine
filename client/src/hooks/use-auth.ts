@@ -25,7 +25,7 @@ export function useAuth() {
   const queryClient = useQueryClient();
 
   // Fetch current user if we have a session
-  const { data: currentUser } = useQuery({
+  const { data: currentUser, refetch: refetchUser } = useQuery({
     queryKey: ['/api/auth/user'],
     queryFn: async () => {
       if (!sessionId) return null;
@@ -38,21 +38,25 @@ export function useAuth() {
         // Session is invalid, clear it
         setSessionId(null);
         localStorage.removeItem('crypto_session_id');
+        setUser(null);
         return null;
       }
       const userData = await response.json();
       return userData;
     },
-    enabled: !!sessionId && !user,
-    retry: false
+    enabled: !!sessionId,
+    retry: false,
+    staleTime: 0, // Always fetch fresh data
   });
 
   // Update user state when currentUser changes
   useEffect(() => {
-    if (currentUser && !user) {
+    if (currentUser) {
       setUser(currentUser);
+    } else if (!sessionId) {
+      setUser(null);
     }
-  }, [currentUser, user]);
+  }, [currentUser, sessionId]);
 
   const loginMutation = useMutation({
     mutationFn: async ({ username, password }: { username: string; password: string }) => {
@@ -65,6 +69,8 @@ export function useAuth() {
         setSessionId(newSessionId);
         setUser(data.user);
         localStorage.setItem('crypto_session_id', newSessionId);
+        // Invalidate all queries to refresh data
+        queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
         queryClient.invalidateQueries({ queryKey: ['/api/user'] });
       }
     },
@@ -81,6 +87,8 @@ export function useAuth() {
         setSessionId(newSessionId);
         setUser(data.user);
         localStorage.setItem('crypto_session_id', newSessionId);
+        // Invalidate all queries to refresh data
+        queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
         queryClient.invalidateQueries({ queryKey: ['/api/user'] });
       }
     },
