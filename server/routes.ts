@@ -101,7 +101,7 @@ function verifyPassword(password: string, hash: string): boolean {
   return hashPassword(password) === hash;
 }
 
-export async function registerRoutes(app: Express): Promise<Server> {
+export async function registerRoutes(app: Express, options?: { serverless?: boolean }): Promise<Server | null> {
   // Health check endpoint
   app.get("/api/health", (req, res) => {
     res.json({
@@ -436,7 +436,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  const httpServer = createServer(app);
+  // Return server only if not in serverless mode
+  if (options?.serverless) {
+    return null;
+  }
 
+  const httpServer = createServer(app);
   return httpServer;
 }

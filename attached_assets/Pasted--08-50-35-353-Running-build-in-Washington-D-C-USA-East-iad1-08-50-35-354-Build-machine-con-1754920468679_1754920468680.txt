@@ -1,0 +1,44 @@
+[08:50:35.353] Running build in Washington, D.C., USA (East) – iad1
+[08:50:35.354] Build machine configuration: 2 cores, 8 GB
+[08:50:35.366] Cloning github.com/cedoe70/improved-computing-machine (Branch: main, Commit: 8a28e5b)
+[08:50:35.525] Previous build caches not available
+[08:50:35.683] Cloning completed: 316.000ms
+[08:50:38.085] Running "vercel build"
+[08:50:38.556] Vercel CLI 44.7.3
+[08:50:38.909] Installing dependencies...
+[08:50:45.517] npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+[08:50:45.553] npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+[08:51:00.319] 
+[08:51:00.319] added 768 packages in 21s
+[08:51:00.320] 
+[08:51:00.320] 182 packages are looking for funding
+[08:51:00.320]   run `npm fund` for details
+[08:51:00.662] Detected Next.js version: 15.4.6
+[08:51:00.672] Running "npm run build"
+[08:51:00.785] 
+[08:51:00.785] > rest-express@1.0.0 build
+[08:51:00.785] > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+[08:51:00.786] 
+[08:51:01.038] [36mvite v5.4.19 [32mbuilding for production...[36m[39m
+[08:51:01.088] transforming...
+[08:51:01.376] Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+[08:51:01.377]   npx update-browserslist-db@latest
+[08:51:01.377]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[08:51:07.005] [32m✓[39m 2076 modules transformed.
+[08:51:07.423] rendering chunks...
+[08:51:07.432] computing gzip size...
+[08:51:07.452] [2m../dist/public/[22m[32mindex.html                 [39m[1m[2m  1.14 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+[08:51:07.452] [2m../dist/public/[22m[2massets/[22m[35mindex-Co0uABK_.css  [39m[1m[2m 75.48 kB[22m[1m[22m[2m │ gzip:  12.84 kB[22m
+[08:51:07.453] [2m../dist/public/[22m[2massets/[22m[36mindex-BAP0RaXW.js   [39m[1m[33m605.87 kB[39m[22m[2m │ gzip: 185.31 kB[22m
+[08:51:07.456] [33m
+[08:51:07.456] (!) Some chunks are larger than 500 kB after minification. Consider:
+[08:51:07.457] - Using dynamic import() to code-split the application
+[08:51:07.457] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[08:51:07.457] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[08:51:07.457] [32m✓ built in 6.39s[39m
+[08:51:07.495] 
+[08:51:07.495]   dist/index.js  23.8kb
+[08:51:07.495] 
+[08:51:07.496] ⚡ Done in 5ms
+[08:51:07.510] Error: The file "/vercel/path0/.next/routes-manifest.json" couldn't be found. This is often caused by a misconfiguration in your project.
+[08:51:07.511] Learn More: https://err.sh/vercel/vercel/now-next-routes-manifest
