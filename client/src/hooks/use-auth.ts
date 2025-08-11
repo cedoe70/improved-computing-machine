@@ -26,11 +26,8 @@ export function useAuth() {
 
   const loginMutation = useMutation({
     mutationFn: async ({ username, password }: { username: string; password: string }) => {
-      const response = await apiRequest('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ username, password }),
-      });
-      return response;
+      const response = await apiRequest('POST', '/api/auth/login', { username, password });
+      return await response.json();
     },
     onSuccess: (data: any) => {
       if (data.success) {
@@ -45,11 +42,8 @@ export function useAuth() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: RegisterData) => {
-      const response = await apiRequest('/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify(data),
-      });
-      return response;
+      const response = await apiRequest('POST', '/api/auth/register', data);
+      return await response.json();
     },
     onSuccess: (data: any) => {
       if (data.success) {
@@ -65,13 +59,18 @@ export function useAuth() {
   const logoutMutation = useMutation({
     mutationFn: async () => {
       if (!sessionId) return;
-      const response = await apiRequest('/api/auth/logout', {
+      const response = await fetch('/api/auth/logout', {
         method: 'POST',
-        headers: sessionId ? {
-          'Authorization': `Bearer ${sessionId}`
-        } : {}
+        headers: {
+          'Authorization': `Bearer ${sessionId}`,
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include'
       });
-      return response;
+      if (!response.ok) {
+        throw new Error('Logout failed');
+      }
+      return await response.json();
     },
     onSuccess: () => {
       setSessionId(null);
